@@ -7,6 +7,8 @@ if(DJGPP)
     set(MSDOS_BUILD TRUE)
 endif()
 
+add_definitions(-DBW_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P})
+
 if(NOT MSDOS_BUILD)
     option(ENABLE_ADDRESS_SANITIZER "Enable the Address Sanitizer GCC feature" OFF)
     option(USE_VENDORED_SDL2 "Build the SDL2 in a place instead of re-using system-installed" OFF)
